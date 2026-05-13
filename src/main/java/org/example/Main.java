@@ -35,6 +35,15 @@ public class Main {
         return pounds / 2.20462;
     }
 
+    // --- SPEED CONVERSIONS (feature-update) ---
+    public static double kmhToMph(double kmh) {
+        return kmh * 0.621371;
+    }
+
+    public static double mphToKmh(double mph) {
+        return mph * 1.60934;
+    }
+
     // --- MAIN MENU ---
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -50,6 +59,8 @@ public class Main {
             System.out.println("4. Fahrenheit to Celsius");
             System.out.println("5. Kilograms to Pounds");
             System.out.println("6. Pounds to Kilograms");
+            System.out.println("7. km/h to mph");
+            System.out.println("8. mph to km/h");
             System.out.println("0. Exit");
             System.out.print("Your choice: ");
 
@@ -89,6 +100,14 @@ public class Main {
                 case 6:
                     result = poundsToKg(value);
                     System.out.printf("%.2f pounds = %.2f kg%n", value, result);
+                    break;
+                case 7:
+                    result = kmhToMph(value);
+                    System.out.printf("%.2f km/h = %.2f mph%n", value, result);
+                    break;
+                case 8:
+                    result = mphToKmh(value);
+                    System.out.printf("%.2f mph = %.2f km/h%n", value, result);
                     break;
                 default:
                     System.out.println("Invalid option. Try again.");
