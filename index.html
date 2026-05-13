@@ -16,79 +16,226 @@
             align-items: center;
             padding: 40px 20px;
         }
-        h1 { font-size: 2.5rem; color: #7c6af7; margin-bottom: 10px; }
+        h1 { font-size: 2.5rem; color: #7c6af7; margin-bottom: 8px; }
         .subtitle { color: #888; margin-bottom: 40px; font-size: 1.1rem; }
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            max-width: 900px;
-            width: 100%;
-            margin-bottom: 40px;
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
-        .card {
+        .tab {
             background: #1a1a2e;
             border: 1px solid #2a2a4a;
-            border-radius: 12px;
-            padding: 24px;
-            text-align: center;
+            color: #aaa;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
         }
-        .card .icon { font-size: 2rem; margin-bottom: 10px; }
-        .card h3 { color: #7c6af7; margin-bottom: 8px; }
-        .card p { color: #aaa; font-size: 0.9rem; }
-        .info {
+        .tab.active, .tab:hover {
+            background: #7c6af7;
+            color: white;
+            border-color: #7c6af7;
+        }
+        .converter {
             background: #1a1a2e;
             border: 1px solid #2a2a4a;
-            border-radius: 12px;
-            padding: 24px 32px;
-            max-width: 600px;
+            border-radius: 16px;
+            padding: 36px;
             width: 100%;
+            max-width: 480px;
+        }
+        .converter h2 {
+            color: #7c6af7;
+            margin-bottom: 24px;
+            font-size: 1.3rem;
             text-align: center;
         }
-        .info h2 { color: #7c6af7; margin-bottom: 12px; }
-        .info p { color: #aaa; line-height: 1.6; }
+        .field { margin-bottom: 16px; }
+        .field label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        .field input, .field select {
+            width: 100%;
+            background: #0f0f1a;
+            border: 1px solid #2a2a4a;
+            color: #e0e0e0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .field input:focus { border-color: #7c6af7; }
+        .btn {
+            width: 100%;
+            background: #7c6af7;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #6a58e0; }
+        .result {
+            margin-top: 20px;
+            background: #0f0f1a;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            font-size: 1.4rem;
+            color: #7c6af7;
+            min-height: 58px;
+        }
         .badge {
+            margin-top: 40px;
             display: inline-block;
             background: #2a1f6e;
             color: #7c6af7;
             border-radius: 20px;
-            padding: 4px 14px;
+            padding: 6px 18px;
             font-size: 0.85rem;
-            margin-top: 16px;
         }
     </style>
 </head>
 <body>
 <h1>⚡ Unit Converter</h1>
-<p class="subtitle">A Java console application for unit conversions</p>
+<p class="subtitle">A Java-inspired unit converter — AI-Assisted Project</p>
 
-<div class="cards">
-    <div class="card">
-        <div class="icon">📏</div>
-        <h3>Length</h3>
-        <p>Kilometers ↔ Miles</p>
+<div class="tabs">
+    <button class="tab active" onclick="showTab('length')">📏 Length</button>
+    <button class="tab" onclick="showTab('temperature')">🌡️ Temperature</button>
+    <button class="tab" onclick="showTab('weight')">⚖️ Weight</button>
+    <button class="tab" onclick="showTab('speed')">🚀 Speed</button>
+</div>
+
+<div class="converter">
+    <!-- LENGTH -->
+    <div id="length">
+        <h2>📏 Length</h2>
+        <div class="field">
+            <label>Value</label>
+            <input type="number" id="length-val" placeholder="Enter value...">
+        </div>
+        <div class="field">
+            <label>Conversion</label>
+            <select id="length-type">
+                <option value="km-mi">Kilometers → Miles</option>
+                <option value="mi-km">Miles → Kilometers</option>
+            </select>
+        </div>
+        <button class="btn" onclick="convert('length')">Convert</button>
+        <div class="result" id="length-result">—</div>
     </div>
-    <div class="card">
-        <div class="icon">🌡️</div>
-        <h3>Temperature</h3>
-        <p>Celsius ↔ Fahrenheit</p>
+
+    <!-- TEMPERATURE -->
+    <div id="temperature" style="display:none">
+        <h2>🌡️ Temperature</h2>
+        <div class="field">
+            <label>Value</label>
+            <input type="number" id="temp-val" placeholder="Enter value...">
+        </div>
+        <div class="field">
+            <label>Conversion</label>
+            <select id="temp-type">
+                <option value="c-f">Celsius → Fahrenheit</option>
+                <option value="f-c">Fahrenheit → Celsius</option>
+            </select>
+        </div>
+        <button class="btn" onclick="convert('temperature')">Convert</button>
+        <div class="result" id="temperature-result">—</div>
     </div>
-    <div class="card">
-        <div class="icon">⚖️</div>
-        <h3>Weight</h3>
-        <p>Kilograms ↔ Pounds</p>
+
+    <!-- WEIGHT -->
+    <div id="weight" style="display:none">
+        <h2>⚖️ Weight</h2>
+        <div class="field">
+            <label>Value</label>
+            <input type="number" id="weight-val" placeholder="Enter value...">
+        </div>
+        <div class="field">
+            <label>Conversion</label>
+            <select id="weight-type">
+                <option value="kg-lb">Kilograms → Pounds</option>
+                <option value="lb-kg">Pounds → Kilograms</option>
+            </select>
+        </div>
+        <button class="btn" onclick="convert('weight')">Convert</button>
+        <div class="result" id="weight-result">—</div>
     </div>
-    <div class="card">
-        <div class="icon">🚀</div>
-        <h3>Speed</h3>
-        <p>km/h ↔ mph</p>
+
+    <!-- SPEED -->
+    <div id="speed" style="display:none">
+        <h2>🚀 Speed</h2>
+        <div class="field">
+            <label>Value</label>
+            <input type="number" id="speed-val" placeholder="Enter value...">
+        </div>
+        <div class="field">
+            <label>Conversion</label>
+            <select id="speed-type">
+                <option value="kmh-mph">km/h → mph</option>
+                <option value="mph-kmh">mph → km/h</option>
+            </select>
+        </div>
+        <button class="btn" onclick="convert('speed')">Convert</button>
+        <div class="result" id="speed-result">—</div>
     </div>
 </div>
 
-<div class="info">
-    <h2>About this project</h2>
-    <p>Developed as part of an AI-Assisted Development assignment. The logic was drafted with AI assistance (Claude by Anthropic) and managed using Git version control via CLI.</p>
-    <div class="badge">🤖 AI-Assisted · Java · Git</div>
-</div>
+<div class="badge">🤖 AI-Assisted · Java · Git</div>
+
+<script>
+    function showTab(tab) {
+        ['length','temperature','weight','speed'].forEach(t => {
+            document.getElementById(t).style.display = t === tab ? 'block' : 'none';
+        });
+        document.querySelectorAll('.tab').forEach((btn, i) => {
+            btn.classList.toggle('active', ['length','temperature','weight','speed'][i] === tab);
+        });
+    }
+
+    function convert(type) {
+        let val, result, text;
+        if (type === 'length') {
+            val = parseFloat(document.getElementById('length-val').value);
+            const t = document.getElementById('length-type').value;
+            if (isNaN(val)) { document.getElementById('length-result').textContent = 'Enter a value'; return; }
+            result = t === 'km-mi' ? val * 0.621371 : val * 1.60934;
+            text = t === 'km-mi' ? `${val} km = ${result.toFixed(2)} mi` : `${val} mi = ${result.toFixed(2)} km`;
+            document.getElementById('length-result').textContent = text;
+        } else if (type === 'temperature') {
+            val = parseFloat(document.getElementById('temp-val').value);
+            const t = document.getElementById('temp-type').value;
+            if (isNaN(val)) { document.getElementById('temperature-result').textContent = 'Enter a value'; return; }
+            result = t === 'c-f' ? (val * 9/5) + 32 : (val - 32) * 5/9;
+            text = t === 'c-f' ? `${val}°C = ${result.toFixed(2)}°F` : `${val}°F = ${result.toFixed(2)}°C`;
+            document.getElementById('temperature-result').textContent = text;
+        } else if (type === 'weight') {
+            val = parseFloat(document.getElementById('weight-val').value);
+            const t = document.getElementById('weight-type').value;
+            if (isNaN(val)) { document.getElementById('weight-result').textContent = 'Enter a value'; return; }
+            result = t === 'kg-lb' ? val * 2.20462 : val / 2.20462;
+            text = t === 'kg-lb' ? `${val} kg = ${result.toFixed(2)} lb` : `${val} lb = ${result.toFixed(2)} kg`;
+            document.getElementById('weight-result').textContent = text;
+        } else if (type === 'speed') {
+            val = parseFloat(document.getElementById('speed-val').value);
+            const t = document.getElementById('speed-type').value;
+            if (isNaN(val)) { document.getElementById('speed-result').textContent = 'Enter a value'; return; }
+            result = t === 'kmh-mph' ? val * 0.621371 : val * 1.60934;
+            text = t === 'kmh-mph' ? `${val} km/h = ${result.toFixed(2)} mph` : `${val} mph = ${result.toFixed(2)} km/h`;
+            document.getElementById('speed-result').textContent = text;
+        }
+    }
+</script>
 </body>
 </html>
