@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        h1 { font-size: 2.5rem; color: #7c6af7; margin-bottom: 10px; }
+        .subtitle { color: #888; margin-bottom: 40px; font-size: 1.1rem; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        .card .icon { font-size: 2rem; margin-bottom: 10px; }
+        .card h3 { color: #7c6af7; margin-bottom: 8px; }
+        .card p { color: #aaa; font-size: 0.9rem; }
+        .info {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 24px 32px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        .info h2 { color: #7c6af7; margin-bottom: 12px; }
+        .info p { color: #aaa; line-height: 1.6; }
+        .badge {
+            display: inline-block;
+            background: #2a1f6e;
+            color: #7c6af7;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+<h1>⚡ Unit Converter</h1>
+<p class="subtitle">A Java console application for unit conversions</p>
+
+<div class="cards">
+    <div class="card">
+        <div class="icon">📏</div>
+        <h3>Length</h3>
+        <p>Kilometers ↔ Miles</p>
+    </div>
+    <div class="card">
+        <div class="icon">🌡️</div>
+        <h3>Temperature</h3>
+        <p>Celsius ↔ Fahrenheit</p>
+    </div>
+    <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Weight</h3>
+        <p>Kilograms ↔ Pounds</p>
+    </div>
+    <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Speed</h3>
+        <p>km/h ↔ mph</p>
+    </div>
+</div>
+
+<div class="info">
+    <h2>About this project</h2>
+    <p>Developed as part of an AI-Assisted Development assignment. The logic was drafted with AI assistance (Claude by Anthropic) and managed using Git version control via CLI.</p>
+    <div class="badge">🤖 AI-Assisted · Java · Git</div>
+</div>
+</body>
+</html>
